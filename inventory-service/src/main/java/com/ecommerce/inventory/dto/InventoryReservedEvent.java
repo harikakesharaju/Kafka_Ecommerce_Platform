@@ -1,6 +1,7 @@
 
 package com.ecommerce.inventory.dto;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public class InventoryReservedEvent {
@@ -8,15 +9,35 @@ public class InventoryReservedEvent {
     private Long orderId;
     private String status;
     private LocalDateTime reservedAt;
+    private Long customerId;
+    private BigDecimal amount;
 
-    public InventoryReservedEvent() {
+    public Long getCustomerId() {
+		return customerId;
+	}
+
+	public void setCustomerId(Long customerId) {
+		this.customerId = customerId;
+	}
+
+	public BigDecimal getAmount() {
+		return amount;
+	}
+
+	public void setAmount(BigDecimal amount) {
+		this.amount = amount;
+	}
+
+	public InventoryReservedEvent() {
     }
 
-    public InventoryReservedEvent(Long orderId, String status,
+    public InventoryReservedEvent(Long orderId, Long customerId,BigDecimal amt,String status,
                                   LocalDateTime reservedAt) {
         this.orderId = orderId;
         this.status = status;
         this.reservedAt = reservedAt;
+        this.amount=amt;
+        this.customerId=customerId;
     }
 
     public Long getOrderId() {

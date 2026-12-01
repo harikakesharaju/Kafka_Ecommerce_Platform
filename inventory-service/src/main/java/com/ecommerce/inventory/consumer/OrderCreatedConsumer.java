@@ -34,10 +34,6 @@ public class OrderCreatedConsumer {
 		OrderCreatedEvent event = objectMapper.readValue(message, OrderCreatedEvent.class);
 		// Step 1: Reserve stock
 		inventoryService.reserveStock(event);
-		// Step 2: Create success event
-		InventoryReservedEvent reservedEvent = new InventoryReservedEvent(event.getOrderId(), "RESERVED",
-				LocalDateTime.now());
-		// Step 3: Publish success event
-		eventProducer.publishInventoryReserved(reservedEvent);
+
 	}
 }
